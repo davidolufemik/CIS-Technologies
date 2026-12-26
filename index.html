@@ -432,15 +432,66 @@
 </body>
 </html>
 (() => {
-  try {
-    const logos = JSON.parse(localStorage.getItem("cis_brand_logos_v1") || "{}");
-    if (logos.cis) {
-      document.getElementById("bgWatermark").style.backgroundImage = `url("${logos.cis}")`;
-      document.getElementById("cisHeaderLogo").src = logos.cis;
-      document.getElementById("cisHeroLogo").src = logos.cis;
+<script>
+    const STORAGE_KEY = "cis_blog_posts_v1";
+    const blogFeed = document.getElementById("blogFeed");
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
     }
-    if (logos.salesview) document.getElementById("salesviewLogo").src = logos.salesview;
-    if (logos.chis) document.getElementById("chisLogo").src = logos.chis;
-    if (logos.craftcost) document.getElementById("craftcostLogo").src = logos.craftcost;
-  } catch {}
-})();
+
+    function renderPosts() {
+      let posts = [];
+      try {
+        posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        posts = [];
+      }
+
+      blogFeed.innerHTML = "";
+      if (!posts.length) {
+        blogFeed.innerHTML = `<div class="empty-blog" style="grid-column: 1 / -1;">No updates published yet. Check back soon for news from CIS Technologies.</div>`;
+        return;
+      }
+
+      posts.forEach((post) => {
+        const el = document.createElement("article");
+        el.className = "blog-post";
+        el.innerHTML = `
+          <h3>${escapeHtml(post.title)}</h3>
+          <span class="date">${escapeHtml(post.date || "")}</span>
+          <p>${escapeHtml(post.body)}</p>
+        `;
+        if (post.mediaData && post.mediaType?.startsWith("image/")) {
+          const img = document.createElement("img");
+          img.src = post.mediaData;
+          img.alt = post.title;
+          el.appendChild(img);
+        } else if (post.mediaData && post.mediaType?.startsWith("video/")) {
+          const vid = document.createElement("video");
+          vid.src = post.mediaData;
+          vid.controls = true;
+          el.appendChild(vid);
+        }
+        blogFeed.appendChild(el);
+      });
+    }
+
+    renderPosts();
+
+    (() => {
+      try {
+        const logos = JSON.parse(localStorage.getItem("cis_brand_logos_v1") || "{}");
+        const watermark = document.getElementById("bgWatermark");
+        if (logos.cis && watermark) watermark.style.backgroundImage = `url("${logos.cis}")`;
+        if (logos.cis && document.getElementById("cisHeaderLogo")) document.getElementById("cisHeaderLogo").src = logos.cis;
+        if (logos.cis && document.getElementById("cisHeroLogo")) document.getElementById("cisHeroLogo").src = logos.cis;
+        if (logos.salesview && document.getElementById("salesviewLogo")) document.getElementById("salesviewLogo").src = logos.salesview;
+        if (logos.chis && document.getElementById("chisLogo")) document.getElementById("chisLogo").src = logos.chis;
+        if (logos.craftcost && document.getElementById("craftcostLogo")) document.getElementById("craftcostLogo").src = logos.craftcost;
+      } catch {}
+    })();
+  </script>
+</body>
