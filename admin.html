@@ -3,154 +3,260 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CIS Technologies | Admin Backend</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <title>CIS Technologies | Admin Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg-dark: #07192c;
+      --bg-mid: #0c3b66;
+      --teal: #0d9488;
+      --blue: #0284c7;
+      --surface: #ffffff;
+      --surface-soft: #f4f8fb;
+      --ink: #0f2942;
+      --muted: #52657a;
+      --border: #dce7f2;
+      --danger: #be123c;
+      --radius: 16px;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-      background: linear-gradient(135deg, #0f2942, #0b5ed7);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(13, 148, 136, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 0%, rgba(2, 132, 199, 0.35), transparent 50%),
+        linear-gradient(160deg, var(--bg-dark), var(--bg-mid));
       min-height: 100vh;
-      padding: 28px 18px;
-      color: #0f2942;
+      padding: 32px 18px;
+      color: var(--ink);
     }
-    .panel {
-      background: #fff;
+    .shell {
       width: 100%;
-      max-width: 780px;
+      max-width: 860px;
       margin: 0 auto;
-      border-radius: 20px;
-      padding: 32px;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
     }
-    h1, h2 { font-family: "Space Grotesk", sans-serif; margin-bottom: 12px; }
-    .sub { color: #475569; margin-bottom: 18px; font-size: 0.95rem; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #e2e8f0;
+      margin-bottom: 18px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #2dd4bf;
+      box-shadow: 0 0 12px #2dd4bf;
+    }
+    .top-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .top-links a {
+      color: #f8fafc;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .top-links a:hover { background: rgba(255, 255, 255, 0.22); }
+    .panel {
+      background: var(--surface);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 28px 64px rgba(2, 12, 27, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    h1, h2 { font-family: "Space Grotesk", sans-serif; letter-spacing: -0.02em; }
+    h1 { font-size: 1.75rem; margin-bottom: 6px; }
+    h2 { font-size: 1.25rem; margin-bottom: 10px; }
+    .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .login-card { max-width: 440px; margin: 24px auto; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--ink); }
     input, textarea {
       width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
       font: inherit;
-      margin-bottom: 12px;
+      background: var(--surface-soft);
+      margin-bottom: 14px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      background: #fff;
     }
     button {
-      background: linear-gradient(135deg, #0b5ed7, #0d9488);
+      background: linear-gradient(135deg, var(--blue), var(--teal));
       color: #fff;
       border: none;
       padding: 11px 18px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-weight: 700;
+      font-size: 0.92rem;
       cursor: pointer;
     }
-    .secondary { background: #334155; padding: 8px 13px; font-size: 0.85rem; }
-    .danger { background: #be123c; padding: 7px 12px; font-size: 0.85rem; }
+    button.secondary { background: #1e293b; padding: 8px 13px; font-size: 0.82rem; }
+    button.danger { background: var(--danger); padding: 8px 12px; font-size: 0.82rem; }
     .hidden { display: none; }
-    .logo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-    .logo-card {
-      border: 1.5px solid #dbe6f0;
-      border-radius: 14px;
-      padding: 16px;
-      background: #f8fafc;
-    }
-    .logo-preview {
-      width: 100%;
-      height: 110px;
-      background: #fff;
-      border: 1px dashed #cbd5e1;
-      border-radius: 10px;
+    .section-head {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 10px 0 12px;
-      overflow: hidden;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
     }
-    .logo-preview img { max-height: 100%; max-width: 100%; object-fit: contain; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .hint { font-size: 0.78rem; color: var(--muted); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
     .post-item {
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 10px;
+      background: #fff;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    .status { margin-top: 10px; font-size: 0.9rem; font-weight: 600; color: #0d9488; }
-    a { color: #0b5ed7; font-weight: 700; text-decoration: none; display: inline-block; margin-top: 20px; }
+    .app-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .app-tile {
+      display: block;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .app-tile strong { display: block; font-family: "Space Grotesk", sans-serif; }
+    .app-tile span { font-size: 0.84rem; color: var(--teal); font-weight: 600; }
+    .status { min-height: 20px; font-size: 0.88rem; font-weight: 600; color: var(--teal); margin-top: 10px; }
   </style>
 </head>
 <body>
-  <div class="panel">
-    <div id="loginBox">
-      <h1>CIS Admin Access</h1>
-      <p class="sub">Enter your admin passcode to manage logos and publish updates.</p>
-      <input id="passInput" type="password" placeholder="Admin passcode" />
-      <button onclick="unlock()">Unlock Backend</button>
-      <p id="err" style="color: #be123c; margin-top: 10px; font-size: 0.9rem;"></p>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand-pill"><span class="dot"></span> CIS Technologies Studio</div>
+      <div class="top-links">
+        <a href="./index.html">Landing Page</a>
+        <a href="https://craftcost-three.vercel.app" target="_blank" rel="noopener noreferrer">Open CraftCost ↗</a>
+        <a href="https://cis-technologies.vercel.app" target="_blank" rel="noopener noreferrer">Live Site ↗</a>
+      </div>
     </div>
 
-    <div id="editorBox" class="hidden">
-      <h1>Brand Logos Manager</h1>
-      <p class="sub">Upload each logo once here. Images are resized automatically to keep storage light.</p>
-      <div id="logoGrid" class="logo-grid"></div>
-      <p id="logoStatus" class="status"></p>
+    <div class="panel">
+      <div id="loginBox" class="login-card">
+        <h1>Admin Studio</h1>
+        <p class="sub">Sign in to manage quick links and publish build log updates.</p>
+        <label for="passInput">Passcode</label>
+        <input id="passInput" type="password" placeholder="Enter passcode" autocomplete="current-password" />
+        <button id="unlockBtn" type="button">Unlock Studio</button>
+        <p id="err" style="color: var(--danger); margin-top: 10px; font-size: 0.9rem;"></p>
+      </div>
 
-      <hr style="border: none; border-top: 1px solid #e2e8f0; margin: 28px 0;" />
+      <div id="editorBox" class="hidden">
+        <div class="section-head">
+          <div>
+            <h1>CIS Technologies Admin</h1>
+            <p class="sub" style="margin-bottom: 0;">Brand logos are managed directly in GitHub. Use this panel for updates and quick navigation.</p>
+          </div>
+          <button id="lockBtn" type="button" class="secondary">Lock</button>
+        </div>
 
-      <h2>Publish Build Log Update</h2>
-      <form id="blogForm">
-        <input id="postTitle" type="text" placeholder="Update title" required />
-        <textarea id="postBody" rows="3" placeholder="What are we working on?" required></textarea>
-        <input id="postMedia" type="file" accept="image/*,video/*" />
-        <button type="submit">Publish to Front Page</button>
-      </form>
+        <div class="app-links">
+          <a class="app-tile" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener noreferrer">
+            <strong>SalesView</strong>
+            <span>salesview-phi.vercel.app ↗</span>
+          </a>
+          <a class="app-tile" href="https://craftcost-three.vercel.app" target="_blank" rel="noopener noreferrer">
+            <strong>CraftCost</strong>
+            <span>craftcost-three.vercel.app ↗</span>
+          </a>
+          <a class="app-tile" href="https://cis-technologies.vercel.app" target="_blank" rel="noopener noreferrer">
+            <strong>CIS Technologies Portal</strong>
+            <span>cis-technologies.vercel.app ↗</span>
+          </a>
+        </div>
 
-      <h2 style="margin-top: 24px;">Published Posts</h2>
-      <div id="postList"></div>
+        <hr class="divider" />
 
-      <a href="./index.html">&larr; View Live Home Page</a>
+        <h2>Publish Build Log Update</h2>
+        <p class="sub">Attach a compressed image or paste an external video URL to keep browser storage light.</p>
+        <form id="blogForm">
+          <label for="postTitle">Title</label>
+          <input id="postTitle" type="text" placeholder="e.g., CraftCost v1.2 & SalesView Sync" required />
+          <label for="postBody">Summary</label>
+          <textarea id="postBody" rows="3" placeholder="Share what shipped, improved, or is next..." required></textarea>
+          <div class="grid-2">
+            <div>
+              <label for="postImage">Image (optional)</label>
+              <input id="postImage" type="file" accept="image/*" />
+            </div>
+            <div>
+              <label for="postVideoUrl">Video / Demo URL (optional)</label>
+              <input id="postVideoUrl" type="url" placeholder="https://..." />
+            </div>
+          </div>
+          <button type="submit">Publish Update</button>
+          <p id="postStatus" class="status"></p>
+        </form>
+
+        <h2 style="margin-top: 26px;">Published Updates</h2>
+        <div id="postList"></div>
+      </div>
     </div>
   </div>
 
   <script>
-    const ADMIN_PASSCODE = "CIS2026"; // Change this to your private passcode
-    const LOGOS_KEY = "cis_brand_logos_v1";
+    const ADMIN_PASSCODE = "CIS2026";
     const POSTS_KEY = "cis_blog_posts_v1";
 
-    const LOGO_SLOTS = [
-      { key: "cis", label: "CIS Technologies Logo", fallback: "./cis-logo.png" },
-      { key: "salesview", label: "SalesView Logo", fallback: "./salesview-logo.jpg" },
-      { key: "chis", label: "Central Health Information System Logo", fallback: "./chis-logo.png" },
-      { key: "craftcost", label: "CraftCost Logo", fallback: "./craftcost-logo.png" }
-    ];
+    const readJson = (key, fallback) => {
+      try { return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback)); }
+      catch { return fallback; }
+    };
+    const writeJson = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 
     function unlock() {
-      if (document.getElementById("passInput").value === ADMIN_PASSCODE) {
+      const pass = document.getElementById("passInput").value;
+      if (pass === ADMIN_PASSCODE) {
         document.getElementById("loginBox").classList.add("hidden");
         document.getElementById("editorBox").classList.remove("hidden");
-        renderLogos();
+        document.getElementById("err").textContent = "";
         renderPosts();
       } else {
         document.getElementById("err").textContent = "Incorrect passcode.";
       }
     }
 
-    function loadLogos() {
-      try { return JSON.parse(localStorage.getItem(LOGOS_KEY) || "{}"); }
-      catch { return {}; }
-    }
-
-    function saveLogos(data) {
-      localStorage.setItem(LOGOS_KEY, JSON.stringify(data));
-    }
-
-    function compressImage(file, maxSize = 512, quality = 0.85) {
+    function compressImage(file, maxSize = 900, quality = 0.8) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = () => {
@@ -160,10 +266,8 @@
             const canvas = document.createElement("canvas");
             canvas.width = Math.max(1, Math.round(img.width * scale));
             canvas.height = Math.max(1, Math.round(img.height * scale));
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            const mime = file.type === "image/jpeg" ? "image/jpeg" : "image/png";
-            resolve(canvas.toDataURL(mime, quality));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.onerror = reject;
           img.src = reader.result;
@@ -173,107 +277,96 @@
       });
     }
 
-    function renderLogos() {
-      const saved = loadLogos();
-      const grid = document.getElementById("logoGrid");
-      grid.innerHTML = LOGO_SLOTS.map((slot) => {
-        const src = saved[slot.key] || slot.fallback;
-        return `
-          <div class="logo-card">
-            <strong>${slot.label}</strong>
-            <div class="logo-preview">
-              <img src="${src}" alt="${slot.label}" onerror="this.style.opacity='0.25'" />
-            </div>
-            <div class="row">
-              <input type="file" accept="image/*" onchange="uploadLogo('${slot.key}', this)" style="margin:0; padding:6px; flex:1;" />
-              <button type="button" class="secondary" onclick="resetLogo('${slot.key}')">Reset</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    async function uploadLogo(key, input) {
-      const file = input.files[0];
-      if (!file) return;
-      try {
-        const dataUrl = await compressImage(file);
-        const logos = loadLogos();
-        logos[key] = dataUrl;
-        saveLogos(logos);
-        renderLogos();
-        document.getElementById("logoStatus").textContent = `Saved ${key} logo.`;
-      } catch {
-        document.getElementById("logoStatus").textContent = "Could not process image (storage may be full).";
-      }
-    }
-
-    function resetLogo(key) {
-      const logos = loadLogos();
-      delete logos[key];
-      saveLogos(logos);
-      renderLogos();
-      document.getElementById("logoStatus").textContent = `Reset ${key} logo to default.`;
-    }
-
-    function loadPosts() {
-      try { return JSON.parse(localStorage.getItem(POSTS_KEY) || "[]"); }
-      catch { return []; }
-    }
-
-    function savePosts(posts) {
-      localStorage.setItem(POSTS_KEY, JSON.stringify(posts));
-    }
-
-    function deletePost(idx) {
-      const posts = loadPosts();
-      posts.splice(idx, 1);
-      savePosts(posts);
-      renderPosts();
-    }
-
     function renderPosts() {
       const list = document.getElementById("postList");
-      const posts = loadPosts();
-      list.innerHTML = posts.length
-        ? posts.map((p, i) => `
-            <div class="post-item">
-              <span><strong>${p.title}</strong> <small style="color:#64748b;">(${p.date || ""})</small></span>
-              <button class="danger" onclick="deletePost(${i})">Delete</button>
-            </div>`).join("")
-        : "<p style='color:#64748b;'>No posts yet.</p>";
+      const posts = readJson(POSTS_KEY, []);
+      list.innerHTML = "";
+
+      if (!posts.length) {
+        const empty = document.createElement("p");
+        empty.className = "hint";
+        empty.textContent = "No updates published yet.";
+        list.appendChild(empty);
+        return;
+      }
+
+      posts.forEach((post, index) => {
+        const item = document.createElement("div");
+        item.className = "post-item";
+
+        const meta = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = post.title;
+        const small = document.createElement("div");
+        small.className = "hint";
+        const tags = [post.date || ""];
+        if (post.mediaData) tags.push("Image attached");
+        if (post.videoUrl) tags.push("Video link attached");
+        small.textContent = tags.filter(Boolean).join(" • ");
+        meta.append(strong, small);
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "danger";
+        delBtn.textContent = "Delete";
+        delBtn.addEventListener("click", () => {
+          const next = readJson(POSTS_KEY, []);
+          next.splice(index, 1);
+          writeJson(POSTS_KEY, next);
+          renderPosts();
+        });
+
+        item.append(meta, delBtn);
+        list.appendChild(item);
+      });
     }
+
+    document.getElementById("unlockBtn").addEventListener("click", unlock);
+    document.getElementById("passInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") unlock();
+    });
+    document.getElementById("lockBtn").addEventListener("click", () => {
+      document.getElementById("passInput").value = "";
+      document.getElementById("editorBox").classList.add("hidden");
+      document.getElementById("loginBox").classList.remove("hidden");
+    });
 
     document.getElementById("blogForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const title = document.getElementById("postTitle").value.trim();
       const body = document.getElementById("postBody").value.trim();
-      const file = document.getElementById("postMedia").files[0];
+      const videoUrl = document.getElementById("postVideoUrl").value.trim();
+      const imgFile = document.getElementById("postImage").files?.[0];
+      const statusEl = document.getElementById("postStatus");
 
       let mediaData = "";
       let mediaType = "";
-      if (file) {
-        if (file.type.startsWith("image/")) {
-          mediaData = await compressImage(file, 900, 0.8);
+      if (imgFile) {
+        try {
+          mediaData = await compressImage(imgFile, 900, 0.8);
           mediaType = "image/jpeg";
-        } else {
-          mediaData = await new Promise((res) => {
-            const r = new FileReader();
-            r.onload = () => res(r.result);
-            r.readAsDataURL(file);
-          });
-          mediaType = file.type;
+        } catch {
+          statusEl.textContent = "Could not process the selected image.";
+          return;
         }
       }
 
       try {
-        const posts = loadPosts();
-        posts.unshift({ title, body, mediaData, mediaType, date: new Date().toLocaleDateString() });
-        savePosts(posts);
+        const posts = readJson(POSTS_KEY, []);
+        posts.unshift({
+          title,
+          body,
+          mediaData,
+          mediaType,
+          videoUrl,
+          date: new Date().toLocaleDateString()
+        });
+        writeJson(POSTS_KEY, posts);
         e.target.reset();
+        statusEl.textContent = "Update published to your browser's build log.";
         renderPosts();
       } catch {
-        alert("Browser storage is full. Delete an older post or use a smaller video.");
+        alert("Browser storage is full. Remove an older post or skip attaching a large image.");
       }
     });
   </script>
