@@ -18,6 +18,7 @@
       --indigo: #4f46e5;
       --crimson: #be123c;
       --amber: #d97706;
+      --border: #dbe6f0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -36,11 +37,10 @@
       font-family: "Space Grotesk", system-ui, sans-serif;
     }
 
-    /* Subtle CIS Technologies watermark */
     .bg-watermark {
       position: fixed;
       inset: 0;
-      background: url("./cis-logo.png") center 45% / 440px no-repeat;
+      background: url("./logo.png") center 45% / 440px no-repeat;
       opacity: 0.05;
       pointer-events: none;
       z-index: 0;
@@ -54,6 +54,7 @@
       background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       border-bottom: 2px solid rgba(11, 94, 215, 0.12);
+      z-index: 20;
     }
 
     .nav {
@@ -87,7 +88,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
@@ -113,6 +114,7 @@
     .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15, 41, 66, 0.15); }
     .btn-primary { background: linear-gradient(135deg, var(--blue), var(--teal)); color: #fff; }
     .btn-outline { background: #fff; color: var(--blue); border-color: var(--blue); }
+    .btn-accent { background: #fff; color: var(--crimson); border-color: var(--crimson); }
 
     .container { max-width: 1140px; margin: 0 auto; padding: 56px 20px; }
 
@@ -147,7 +149,8 @@
     }
 
     .hero p { color: var(--muted); font-size: 1.08rem; margin-bottom: 24px; }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .hero .actions { justify-content: flex-start; }
 
     .hero-imprint {
       background: linear-gradient(145deg, #ffffff, #e0f2fe);
@@ -160,12 +163,24 @@
 
     .hero-imprint img { max-width: 240px; width: 100%; height: auto; object-fit: contain; }
 
-    section h2 {
-      font-size: 2rem;
-      margin-bottom: 22px;
-      color: var(--ink);
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
     }
 
+    .pillar {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .pillar strong { display: block; color: var(--blue); font-size: 0.95rem; margin-bottom: 4px; }
+    .pillar span { color: var(--muted); font-size: 0.9rem; }
+
+    section h2 { font-size: 2rem; margin-bottom: 22px; color: var(--ink); }
     .grid-2, .grid-3 { display: grid; gap: 22px; }
     .grid-2 { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
     .grid-3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
@@ -177,25 +192,20 @@
       box-shadow: 0 14px 28px rgba(15, 41, 66, 0.1);
     }
 
-    /* Colorful Vision & Mission */
     .card-vision { background: linear-gradient(135deg, #0b5ed7, #1d4ed8); }
     .card-mission { background: linear-gradient(135deg, #0d9488, #0f766e); }
-
-    /* Colorful Core Values */
     .card-accountability { background: linear-gradient(135deg, #4f46e5, #6366f1); }
     .card-unity { background: linear-gradient(135deg, #0284c7, #06b6d4); }
     .card-faith { background: linear-gradient(135deg, #d97706, #f59e0b); }
-
     .card h3 { font-size: 1.35rem; margin-bottom: 10px; }
     .card p { opacity: 0.96; }
 
-    /* Colorful Software Cards */
     .software-card {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 16px;
+      gap: 14px;
       padding: 32px 24px;
       border-radius: 20px;
       background: #fff;
@@ -206,6 +216,17 @@
     .sw-salesview { border-color: #0d9488; background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 65%); }
     .sw-chis { border-color: #0b5ed7; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 65%); }
     .sw-craftcost { border-color: #be123c; background: linear-gradient(180deg, #fff1f2 0%, #ffffff 65%); }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: var(--ink);
+    }
 
     .logo-frame {
       width: 136px;
@@ -219,19 +240,27 @@
       box-shadow: 0 8px 18px rgba(15, 41, 66, 0.08);
     }
 
-    .logo-frame img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
+    .logo-frame img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .software-card h3 { font-size: 1.25rem; color: var(--ink); }
+    .software-card p { color: var(--muted); font-size: 0.94rem; }
+
+    .cta-banner {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: 0 12px 26px rgba(15, 41, 66, 0.06);
     }
 
-    .software-card h3 { font-size: 1.25rem; color: var(--ink); }
-
-    /* Blog display (read-only on front page) */
     .blog-post {
       background: #ffffff;
       color: var(--ink);
-      border: 2px solid #dbe6f0;
+      border: 2px solid var(--border);
       border-radius: 18px;
       padding: 24px;
       box-shadow: 0 10px 22px rgba(15, 41, 66, 0.06);
@@ -268,24 +297,26 @@
 
     @media (max-width: 820px) {
       .hero { grid-template-columns: 1fr; }
+      .hero .actions { justify-content: center; }
     }
   </style>
 </head>
 <body>
-  <div class="bg-watermark" aria-hidden="true"></div>
+  <div id="bgWatermark" class="bg-watermark" aria-hidden="true"></div>
 
   <header>
     <nav class="nav">
       <a class="brand" href="#top">
-        <img src="./cis-logo.png" alt="CIS Technologies Logo" />
+        <img id="cisHeaderLogo" src="./logo.png" alt="CIS Technologies Logo" />
         <span>CIS Technologies</span>
       </a>
       <div class="nav-links">
         <a href="#about">Vision &amp; Mission</a>
         <a href="#software">Our Software</a>
         <a href="#blog">Updates</a>
-        <a class="btn btn-outline" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener">SalesView Sign In</a>
-        <a class="btn btn-primary" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener">SalesView Sign Up</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-outline" href="https://craftcost-three.vercel.app/" target="_blank" rel="noopener noreferrer">CraftCost</a>
+        <a class="btn btn-primary" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener noreferrer">SalesView</a>
       </div>
     </nav>
   </header>
@@ -296,16 +327,30 @@
         <span class="hero-badge">Digital Transformation Ecosystem</span>
         <h1>CIS Technologies</h1>
         <p>
-          Building innovative software, intelligent systems, and connected platforms across business and healthcare.
+          Building innovative software, intelligent systems, and connected platforms across retail, costing, and healthcare.
           Contact us: <a href="mailto:cis.technologies31@gmail.com" style="color: var(--blue); font-weight: 700;">cis.technologies31@gmail.com</a>
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener">SalesView Sign Up</a>
-          <a class="btn btn-outline" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener">SalesView Sign In</a>
+          <a class="btn btn-primary" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener noreferrer">Open SalesView</a>
+          <a class="btn btn-accent" href="https://craftcost-three.vercel.app/" target="_blank" rel="noopener noreferrer">Open CraftCost</a>
+        </div>
+        <div class="pillars">
+          <div class="pillar">
+            <strong>Multi-Device Sync</strong>
+            <span>Cloud-backed workflows for teams and operators.</span>
+          </div>
+          <div class="pillar">
+            <strong>Audit-First Design</strong>
+            <span>Clear records, stock visibility, and cost tracking.</span>
+          </div>
+          <div class="pillar">
+            <strong>Built for Growth</strong>
+            <span>Modular tools from shopfloor to clinic.</span>
+          </div>
         </div>
       </div>
       <div class="hero-imprint">
-        <img src="./cis-logo.png" alt="CIS Technologies Emblem" />
+        <img id="cisHeroLogo" src="./logo.png" alt="CIS Technologies Emblem" />
       </div>
     </section>
 
@@ -342,30 +387,42 @@
       <div class="grid-3">
         <!-- 1. SalesView -->
         <article class="software-card sw-salesview">
+          <span class="status-pill">Live</span>
           <div class="logo-frame">
-            <img src="./salesview-logo.jpg" alt="SalesView Logo" />
+            <img id="salesviewLogo" src="./salesview-logo.png" alt="SalesView Logo" />
           </div>
           <h3>SalesView</h3>
+          <p>Accounting, inventory tracking, invoicing, and sales management for modern businesses.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener">Sign Up</a>
-            <a class="btn btn-outline" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener">Sign In</a>
+            <a class="btn btn-primary" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener noreferrer">Sign Up</a>
+            <a class="btn btn-outline" href="https://salesview-phi.vercel.app/" target="_blank" rel="noopener noreferrer">Sign In</a>
           </div>
         </article>
 
         <!-- 2. Central Health Information System -->
         <article class="software-card sw-chis">
+          <span class="status-pill">In Development</span>
           <div class="logo-frame">
-            <img src="./chis-logo.png" alt="Central Health Information System Logo" />
+            <img id="chisLogo" src="./chis-logo.png" alt="Central Health Information System Logo" />
           </div>
           <h3>Central Health Information System (CIS)</h3>
+          <p>Structured clinical workflows, records coordination, and operational accountability for healthcare facilities.</p>
+          <div class="actions">
+            <a class="btn btn-outline" href="#contact">Request Walkthrough</a>
+          </div>
         </article>
 
         <!-- 3. CraftCost -->
         <article class="software-card sw-craftcost">
+          <span class="status-pill">Live</span>
           <div class="logo-frame">
-            <img src="./craftcost-logo.png" alt="CraftCost Logo" />
+            <img id="craftcostLogo" src="./craftcost.logo.png" alt="CraftCost Logo" />
           </div>
           <h3>CraftCost</h3>
+          <p>Material costing, pricing calculation, and margin clarity for makers, studios, and production teams.</p>
+          <div class="actions">
+            <a class="btn btn-accent" href="https://craftcost-three.vercel.app/" target="_blank" rel="noopener noreferrer">Launch CraftCost</a>
+          </div>
         </article>
       </div>
     </section>
@@ -373,6 +430,19 @@
     <section id="blog" class="container">
       <h2>What We Are Working On</h2>
       <div id="blogFeed" class="grid-2"></div>
+    </section>
+
+    <section id="contact" class="container">
+      <div class="cta-banner">
+        <div>
+          <h2 style="margin-bottom: 6px;">Need a Demo or Custom Rollout?</h2>
+          <p style="color: var(--muted);">Reach out for SalesView onboarding, CraftCost feedback, or healthcare system pilots.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:cis.technologies31@gmail.com?subject=CIS%20Technologies%20Inquiry">Email CIS Technologies</a>
+          <a class="btn btn-outline" href="./admin.html">Admin Studio</a>
+        </div>
+      </div>
     </section>
   </main>
 
@@ -382,116 +452,111 @@
 
   <script>
     const STORAGE_KEY = "cis_blog_posts_v1";
+    const LOGOS_KEY = "cis_brand_logos_v1";
     const blogFeed = document.getElementById("blogFeed");
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+    const LOGO_FALLBACKS = [
+      { id: "cisHeaderLogo", candidates: ["./logo.png", "./cis-logo.png"] },
+      { id: "cisHeroLogo", candidates: ["./logo.png", "./cis-logo.png"] },
+      { id: "salesviewLogo", candidates: ["./salesview-logo.png", "./salesview-logo.jpg"] },
+      { id: "chisLogo", candidates: ["./chis-logo.png", "./Central Health Information System.png"] },
+      { id: "craftcostLogo", candidates: ["./craftcost.logo.png", "./craftcost-logo.png"] }
+    ];
+
+    function attachFallbackChain(img, candidates) {
+      let idx = 0;
+      const tryNext = () => {
+        if (idx < candidates.length) {
+          img.src = candidates[idx++];
+        }
+      };
+      img.addEventListener("error", tryNext);
+    }
+
+    function applyBrandLogos() {
+      let logos = {};
+      try { logos = JSON.parse(localStorage.getItem(LOGOS_KEY) || "{}"); }
+      catch { logos = {}; }
+
+      const watermark = document.getElementById("bgWatermark");
+      if (logos.cis && watermark) {
+        watermark.style.backgroundImage = `url("${logos.cis}")`;
+      }
+
+      const map = {
+        cisHeaderLogo: logos.cis,
+        cisHeroLogo: logos.cis,
+        salesviewLogo: logos.salesview,
+        chisLogo: logos.chis,
+        craftcostLogo: logos.craftcost
+      };
+
+      for (const entry of LOGO_FALLBACKS) {
+        const el = document.getElementById(entry.id);
+        if (!el) continue;
+        const chain = map[entry.id] ? [map[entry.id], ...entry.candidates] : entry.candidates;
+        attachFallbackChain(el, chain);
+        if (map[entry.id]) el.src = map[entry.id];
+      }
     }
 
     function renderPosts() {
       let posts = [];
-      try {
-        posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        posts = [];
-      }
+      try { posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { posts = []; }
 
       blogFeed.innerHTML = "";
       if (!posts.length) {
-        blogFeed.innerHTML = `<div class="empty-blog" style="grid-column: 1 / -1;">No updates published yet. Check back soon for news from CIS Technologies.</div>`;
+        const empty = document.createElement("div");
+        empty.className = "empty-blog";
+        empty.style.gridColumn = "1 / -1";
+        empty.textContent = "No updates published yet. Check back soon for news from CIS Technologies.";
+        blogFeed.appendChild(empty);
         return;
       }
 
       posts.forEach((post) => {
         const el = document.createElement("article");
         el.className = "blog-post";
-        el.innerHTML = `
-          <h3>${escapeHtml(post.title)}</h3>
-          <span class="date">${escapeHtml(post.date || "")}</span>
-          <p>${escapeHtml(post.body)}</p>
-        `;
+
+        const h3 = document.createElement("h3");
+        h3.textContent = post.title || "Update";
+
+        const date = document.createElement("span");
+        date.className = "date";
+        date.textContent = post.date || "";
+
+        const p = document.createElement("p");
+        p.textContent = post.body || "";
+
+        el.append(h3, date, p);
+
         if (post.mediaData && post.mediaType?.startsWith("image/")) {
           const img = document.createElement("img");
           img.src = post.mediaData;
-          img.alt = post.title;
+          img.alt = post.title || "Update image";
           el.appendChild(img);
         } else if (post.mediaData && post.mediaType?.startsWith("video/")) {
           const vid = document.createElement("video");
           vid.src = post.mediaData;
           vid.controls = true;
           el.appendChild(vid);
+        } else if (post.videoUrl) {
+          const link = document.createElement("a");
+          link.href = post.videoUrl;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "Watch demo video ↗";
+          link.style.cssText = "display:inline-block;margin-top:12px;font-weight:700;color:var(--blue);";
+          el.appendChild(link);
         }
+
         blogFeed.appendChild(el);
       });
     }
 
+    applyBrandLogos();
     renderPosts();
   </script>
 </body>
 </html>
-(() => {
-<script>
-    const STORAGE_KEY = "cis_blog_posts_v1";
-    const blogFeed = document.getElementById("blogFeed");
-
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function renderPosts() {
-      let posts = [];
-      try {
-        posts = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        posts = [];
-      }
-
-      blogFeed.innerHTML = "";
-      if (!posts.length) {
-        blogFeed.innerHTML = `<div class="empty-blog" style="grid-column: 1 / -1;">No updates published yet. Check back soon for news from CIS Technologies.</div>`;
-        return;
-      }
-
-      posts.forEach((post) => {
-        const el = document.createElement("article");
-        el.className = "blog-post";
-        el.innerHTML = `
-          <h3>${escapeHtml(post.title)}</h3>
-          <span class="date">${escapeHtml(post.date || "")}</span>
-          <p>${escapeHtml(post.body)}</p>
-        `;
-        if (post.mediaData && post.mediaType?.startsWith("image/")) {
-          const img = document.createElement("img");
-          img.src = post.mediaData;
-          img.alt = post.title;
-          el.appendChild(img);
-        } else if (post.mediaData && post.mediaType?.startsWith("video/")) {
-          const vid = document.createElement("video");
-          vid.src = post.mediaData;
-          vid.controls = true;
-          el.appendChild(vid);
-        }
-        blogFeed.appendChild(el);
-      });
-    }
-
-    renderPosts();
-
-    (() => {
-      try {
-        const logos = JSON.parse(localStorage.getItem("cis_brand_logos_v1") || "{}");
-        const watermark = document.getElementById("bgWatermark");
-        if (logos.cis && watermark) watermark.style.backgroundImage = `url("${logos.cis}")`;
-        if (logos.cis && document.getElementById("cisHeaderLogo")) document.getElementById("cisHeaderLogo").src = logos.cis;
-        if (logos.cis && document.getElementById("cisHeroLogo")) document.getElementById("cisHeroLogo").src = logos.cis;
-        if (logos.salesview && document.getElementById("salesviewLogo")) document.getElementById("salesviewLogo").src = logos.salesview;
-        if (logos.chis && document.getElementById("chisLogo")) document.getElementById("chisLogo").src = logos.chis;
-        if (logos.craftcost && document.getElementById("craftcostLogo")) document.getElementById("craftcostLogo").src = logos.craftcost;
-      } catch {}
-    })();
-  </script>
-</body>
